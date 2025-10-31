@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+option java_package = "com.cursor.mtgtracker.datastore";
+option java_multiple_files = true;
+
+message GameStateProto {
+  GameFormat format = 1;
+  repeated PlayerStateProto players = 2;
+  bool commander_damage_enabled = 3;
+  bool poison_enabled = 4;
+  string secondary_counter_label = 5;
+  repeated HistoryEntryProto history = 6;
+  int64 last_modified_epoch_seconds = 7;
+}
+
+message PlayerStateProto {
+  int32 id = 1;
+  string name = 2;
+  int32 life = 3;
+  int32 poison = 4;
+  CounterStateProto secondary_counter = 5;
+  repeated CommanderDamageEntryProto commander_damage = 6;
+}
+
+message CounterStateProto {
+  string label = 1;
+  int32 value = 2;
+}
+
+message CommanderDamageEntryProto {
+  int32 player_id = 1;
+  int32 amount = 2;
+}
+
+message HistoryEntryProto {
+  int64 id = 1;
+  int64 timestamp_epoch_seconds = 2;
+  HistoryType type = 3;
+  string player_name = 4;
+  string target_name = 5;
+  int32 delta = 6;
+  string counter_label = 7;
+}
+
+enum HistoryType {
+  HISTORY_TYPE_UNSPECIFIED = 0;
+  HISTORY_TYPE_LIFE = 1;
+  HISTORY_TYPE_POISON = 2;
+  HISTORY_TYPE_SECONDARY = 3;
+  HISTORY_TYPE_COMMANDER = 4;
+  HISTORY_TYPE_UTILITY = 5;
+}
+
+enum GameFormat {
+  GAME_FORMAT_UNSPECIFIED = 0;
+  GAME_FORMAT_CLASSIC = 1;
+  GAME_FORMAT_COMMANDER = 2;
+  GAME_FORMAT_TWO_HEADED_GIANT = 3;
+}
